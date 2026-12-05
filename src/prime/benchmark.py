@@ -47,11 +47,11 @@ def measure(query):
 def main():
     database = sys.argv[1]
     variant = int(sys.argv[2])
-
+    n_days = int(sys.argv[3]) if len(sys.argv) > 3 else 7
     first_day = pd.Timestamp("2025-04-07", tz="UTC")
     first_day += pd.Timedelta(days=variant - 1)
 
-    end_day = first_day + pd.Timedelta(days=7)
+    end_day = first_day + pd.Timedelta(days=n_days)
 
     print("База:", database)
     print("Период:", first_day.date(), "-", 
